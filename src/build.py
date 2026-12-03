@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import json, sys, datetime
-from data import TRACKS, ITEMS, BUILDS
+from data import TRACKS, ITEMS, BUILDS, ROADMAP
 REV = sys.argv[1] if len(sys.argv) > 1 else "1"
 WHEN = sys.argv[2] if len(sys.argv) > 2 else ""
 rows = json.load(open('/tmp/msgs2.json'))['rows']
@@ -28,7 +28,7 @@ for (iid, tr, title, st, qs, ql, build, op) in ITEMS:
         st = "p"
         op = (op + NOTE).strip()
     out.append({"id": iid, "tr": tr, "ti": title, "st": st, "q": quotes, "b": build, "o": op})
-data = {"tracks": TRACKS, "items": out, "builds": BUILDS, "rev": REV, "when": WHEN}
+data = {"tracks": TRACKS, "items": out, "builds": BUILDS, "road": ROADMAP, "rev": REV, "when": WHEN}
 js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 html = open('/tmp/reg/tpl.html', encoding='utf-8').read().replace("/*DATA*/", js).replace("__REV__", REV)
 open('/tmp/reg/out/index.html', 'w', encoding='utf-8').write(html)

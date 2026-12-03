@@ -63,6 +63,10 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--mut)}
 <div class="chips" id="legend"></div>
 </div>
 
+<div class="card" id="road"><b>خارطة التسليم</b>
+<p class="note" style="margin:4px 0 8px">هذه مواعيد ملتزم بها بتوقيت القاهرة. أي تأخر يُبلَّغ به قبل الموعد وليس بعده.</p>
+<div id="roadlist"></div></div>
+
 <div class="card" id="media">
 <b>تجربة الوسائط: فيديو وصور</b>
 <p class="note" style="margin:4px 0 0">لا الفيديو بنمط تيك توك ولا عارض الصور السينمائي موجودان في التطبيق اليوم. الموجود فئة فيديو واحدة داخل «مختار لك» بمصدر واحد. البندان مسجلان «مطلوب ولم يبدأ» بنصّك الحرفي أدناه.</p>
@@ -138,6 +142,8 @@ $("tr").onchange=e=>{ft=e.target.value;render()};
 $("st").onchange=e=>{fs=e.target.value;render()};
 $("s").oninput=e=>{fq=e.target.value;render()};
 $("builds").innerHTML="<tr><th>النسخة</th><th>الرقم</th><th>وقت التسليم</th></tr>"+D.builds.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td></tr>`).join("");
+const ti=Object.fromEntries(D.items.map(i=>[i.id,i.ti]));
+$("roadlist").innerHTML=D.road.map(r=>`<div class="item ${r[2]=="سُلّمت"?"d":"p"}"><div class="top"><div class="ti">${esc(r[0])} · ${esc(r[1])}</div><span class="badge" style="background:${r[2]=="سُلّمت"?"var(--d)":"#7c3aed"}">${esc(r[2])}</span></div><div class="v">${esc(r[3])}</div><div class="lbl">البنود التي يغلقها (عند التسليم وتأكيدك)</div><div class="v">${r[4].map(x=>"• "+esc(ti[x])).join("<br>")}</div></div>`).join("");
 stats();map();render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>

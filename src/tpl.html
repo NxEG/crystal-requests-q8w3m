@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7c3aed">
+<meta name="robots" content="noindex">
+<title>سجل طلبات كريستال</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--d:#16a34a;--p:#d97706;--n:#e11d48;--ink:#1e1b2e;--mut:#6b6880;--line:#e6e2f2;--bg:#faf8ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;padding:22px 16px 18px}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;font-size:13px;opacity:.95}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{flex:1;min-width:95px;border-radius:12px;padding:8px 10px;color:#fff;text-align:center;font-size:13px;cursor:pointer;border:0;font-family:inherit}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.s-d{background:var(--d)}.s-p{background:var(--p)}.s-n{background:var(--n)}
+.note{font-size:13px;color:var(--mut)}
+.note b{color:var(--ink)}
+svg{width:100%;height:auto;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tools input,.tools select{font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;flex:1;min-width:140px}
+.item{border:1px solid var(--line);border-right:6px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}
+.item.d{border-right-color:var(--d)}.item.p{border-right-color:var(--p)}.item.n{border-right-color:var(--n)}
+.item.hl{box-shadow:0 0 0 3px #c4b5fd}
+.top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.ti{font-weight:700;font-size:15px}
+.tag{font-size:11px;color:var(--mut)}
+.badge{font-size:12px;color:#fff;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.q{background:#f4f0ff;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13px}
+.q small{display:block;color:var(--mut);font-size:11px}.q small bdi{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;overflow-wrap:anywhere;word-break:break-all}.q,.v,.ti{overflow-wrap:anywhere}
+.lbl{font-size:12px;color:var(--mut);margin-top:4px}
+.v{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right}
+footer{padding:16px;text-align:center;font-size:12px;color:var(--mut)}
+.leaf{cursor:pointer}
+.off{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>سجل طلبات كريستال</h1>
+<p>كل طلب طلبته للمتصفح، وحالته الآن، ومكانه في النسخ. آخر تحديث: <span id="when"></span> (مراجعة __REV__)</p>
+</header>
+<main>
+<div class="card">
+<div class="stats" id="stats"></div>
+<p class="note" style="margin:10px 0 0"><b>القاعدة:</b> لا يُسجَّل بند «تم وتم التحقق» إلا بعد أن تؤكده أنت على جهازك. أي بند سُلّم في نسخة ونجح في فحص الجودة لكنك لم تجرّبه يظهر «قيد التنفيذ» مع ملاحظة بانتظار تجربتك. وأي بند لا دليل على تسليمه يظهر «مطلوب ولم يبدأ» مع ذكر الدليل الناقص.</p>
+</div>
+
+<div class="card">
+<b>الخريطة الذهنية</b> <span class="note">(اضغط فرعا لتصفية الجدول، أو نقطة لفتح البند)</span>
+<div id="map"></div>
+<div class="chips" id="legend"></div>
+</div>
+
+<div class="card" id="media">
+<b>تجربة الوسائط: فيديو وصور</b>
+<p class="note" style="margin:4px 0 0">لا الفيديو بنمط تيك توك ولا عارض الصور السينمائي موجودان في التطبيق اليوم. الموجود فئة فيديو واحدة داخل «مختار لك» بمصدر واحد. البندان مسجلان «مطلوب ولم يبدأ» بنصّك الحرفي أدناه.</p>
+</div>
+
+<div class="card">
+<div class="tools">
+<input id="s" type="search" placeholder="ابحث في البنود أو في كلامك">
+<select id="tr"></select>
+<select id="st"><option value="">كل الحالات</option><option value="d">تم وتم التحقق</option><option value="p">قيد التنفيذ</option><option value="n">مطلوب ولم يبدأ</option></select>
+</div>
+<div class="note" id="cnt"></div>
+<div id="list"></div>
+</div>
+
+<div class="card">
+<b>النسخ المسلّمة لك</b>
+<table id="builds"></table>
+<p class="note">النسخ vc57 وvc59 نجحت في فحص الجودة ولم تُسلَّم منفصلة. مصدر هذا الجدول: سجلات المهام الثلاث.</p>
+</div>
+</main>
+<footer>الصفحة تعمل دون اتصال بعد فتحها مرة. تُحدَّث عند كل نسخة جديدة أو تغيير حالة.</footer>
+<script>
+const D=/*DATA*/;
+const ST={d:["تم وتم التحقق","var(--d)"],p:["قيد التنفيذ","var(--p)"],n:["مطلوب ولم يبدأ","var(--n)"]};
+const T=Object.fromEntries(D.tracks);
+const $=id=>document.getElementById(id);
+$("when").textContent=D.when;
+let fs="",ft="",fq="";
+const cnt=(f)=>D.items.filter(f).length;
+function stats(){
+ $("stats").innerHTML=["d","p","n"].map(k=>`<button class="stat s-${k}" data-k="${k}"><b>${cnt(i=>i.st==k)}</b>${ST[k][0]}</button>`).join("")+`<button class="stat" style="background:#7c3aed" data-k=""><b>${D.items.length}</b>كل البنود</button>`;
+ $("stats").onclick=e=>{const b=e.target.closest("button");if(!b)return;fs=b.dataset.k;$("st").value=fs;render()};
+}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function map(){
+ const n=D.tracks.length,W=800,RH=84,H=n*RH+20,cols=["#7c3aed","#2563eb","#0891b2","#059669","#db2777","#d97706","#9333ea","#0d9488","#dc2626"];
+ const cx=730,cy=H/2,bx=560;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="الخريطة الذهنية"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>`;
+ let body="";
+ D.tracks.forEach(([k,name],ti)=>{
+  const col=cols[ti%cols.length],by=10+ti*RH+RH/2;
+  const its=D.items.filter(i=>i.tr==k);
+  s+=`<path d="M${cx-45} ${cy} C ${cx-90} ${cy}, ${bx+190} ${by}, ${bx+130} ${by}" fill="none" stroke="${col}" stroke-width="5" opacity=".5"/>`;
+  its.forEach((it,j)=>{
+   const x=bx-150-j*17;
+   body+=`<circle class="leaf" data-id="${it.id}" cx="${x}" cy="${by}" r="8" fill="${ST[it.st][1]}" stroke="#fff" stroke-width="1.5"><title>${esc(it.ti)}</title></circle>`;
+  });
+  if(its.length)s+=`<line x1="${bx-130}" y1="${by}" x2="${bx-150-(its.length-1)*17}" y2="${by}" stroke="${col}" stroke-width="2" opacity=".35"/>`;
+  const c={d:its.filter(i=>i.st=="d").length,p:its.filter(i=>i.st=="p").length,n:its.filter(i=>i.st=="n").length};
+  body+=`<g class="leaf" data-tr="${k}"><rect x="${bx-130}" y="${by-31}" width="260" height="60" rx="16" fill="#fff" stroke="${col}" stroke-width="4"/><text x="${bx}" y="${by-4}" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1b2e">${esc(name.split(":")[0])}</text><text x="${bx}" y="${by+21}" text-anchor="middle" font-size="19"><tspan fill="#16a34a">✓${c.d}</tspan>  <tspan fill="#d97706">◐${c.p}</tspan>  <tspan fill="#e11d48">○${c.n}</tspan></text></g>`;
+ });
+ s+=body+`<g><circle cx="${cx}" cy="${cy}" r="58" fill="url(#g)"/><text x="${cx}" y="${cy}" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">كريستال</text><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="18" fill="#fff">${D.items.length} طلبا</text></g></svg>`;
+ $("map").innerHTML=s;
+ $("map").onclick=e=>{
+  const l=e.target.closest(".leaf");if(!l)return;
+  if(l.dataset.tr){ft=l.dataset.tr;$("tr").value=ft;fs="";$("st").value="";fq="";$("s").value="";render();$("list").scrollIntoView({behavior:"smooth"})}
+  else if(l.dataset.id){ft="";fs="";fq="";$("tr").value="";$("st").value="";$("s").value="";render();const el=document.getElementById("i-"+l.dataset.id);if(el){el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>el.classList.remove("hl"),2500)}}
+ };
+ $("legend").innerHTML=Object.keys(ST).map(k=>`<span class="chip" style="border-color:${ST[k][1]}"><span style="color:${ST[k][1]}">●</span> ${ST[k][0]}</span>`).join("");
+}
+function render(){
+ const q=fq.trim();
+ const L=D.items.filter(i=>(!fs||i.st==fs)&&(!ft||i.tr==ft)&&(!q||(i.ti+i.b+i.o+i.q.map(x=>x.t).join(" ")).includes(q)));
+ $("cnt").textContent="عدد البنود المعروضة: "+L.length;
+ $("list").innerHTML=L.map(i=>`<div class="item ${i.st}" id="i-${i.id}"><div class="top"><div><div class="ti">${esc(i.ti)}</div><div class="tag">${esc(T[i.tr])}</div></div><span class="badge" style="background:${ST[i.st][1]}">${ST[i.st][0]}</span></div>`+
+ i.q.map(x=>`<div class="q">${esc(x.t)}<small>${esc(x.w)} · <bdi>${esc(x.id)}</bdi></small></div>`).join("")+
+ `<div class="lbl">النسخة التي وصل فيها</div><div class="v">${esc(i.b)}</div>`+
+ (i.o?`<div class="lbl">المتبقي</div><div class="v">${esc(i.o)}</div>`:"")+`</div>`).join("")||"<p>لا بنود مطابقة.</p>";
+}
+$("tr").innerHTML='<option value="">كل المسارات</option>'+D.tracks.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+$("tr").onchange=e=>{ft=e.target.value;render()};
+$("st").onchange=e=>{fs=e.target.value;render()};
+$("s").oninput=e=>{fq=e.target.value;render()};
+$("builds").innerHTML="<tr><th>النسخة</th><th>الرقم</th><th>وقت التسليم</th></tr>"+D.builds.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td></tr>`).join("");
+stats();map();render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

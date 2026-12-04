@@ -3,7 +3,7 @@ import json, sys, datetime
 from data import TRACKS, ITEMS, BUILDS, ROADMAP
 REV = sys.argv[1] if len(sys.argv) > 1 else "1"
 WHEN = sys.argv[2] if len(sys.argv) > 2 else ""
-rows = json.load(open('/tmp/msgs2.json'))['rows']
+rows = json.load(open('/tmp/msgs2.json'))['rows'] + json.load(open('/tmp/msgs3.json'))['rows']
 def find(sub):
     for mid, t, b in rows:
         if sub in b:
@@ -18,7 +18,7 @@ NOTE = " بانتظار تجربتك على الجهاز. نجاح فحص الج
 out = []
 for (iid, tr, title, st, qs, ql, build, op) in ITEMS:
     quotes = []
-    for q, n in zip(qs.split("||"), ql.split("||") if isinstance(ql, str) else [ql]):
+    for q, n in (zip(qs.split("||"), str(ql).split("||")) if qs else []):
         mid, t, b = find(q)
         i = b.index(q)
         txt = " ".join(b[i:i + int(n)].split())

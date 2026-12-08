@@ -54,7 +54,7 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--mut)}
 <main>
 <div class="card">
 <div class="stats" id="stats"></div>
-<p class="note" style="margin:10px 0 0"><b>القاعدة:</b> لا يُسجَّل بند «تم وتم التحقق» إلا بعد أن تؤكده أنت على جهازك. أي بند سُلّم في نسخة ونجح في فحص الجودة لكنك لم تجرّبه يظهر «قيد التنفيذ» مع ملاحظة بانتظار تجربتك. وأي بند لا دليل على تسليمه يظهر «مطلوب ولم يبدأ» مع ذكر الدليل الناقص.</p>
+<p class="note" style="margin:10px 0 0"><b>القاعدة:</b> أربع حالات فقط. «تم وتم التحقق» لا تُسجَّل إلا بعد أن تؤكدها أنت على جهازك. و«متسلّم ومستني تجربتك» تعني أن النسخة وصلتك ونجح فحصها ولم تجرّبها بعد، فلا تُحسب شغلا ناقصا عندنا. و«قيد التنفيذ» تعني أن الشغل جار فعلا ولم يصل. و«مطلوب ولم يبدأ» تعني أن لا دليل على تسليم، مع ذكر الدليل الناقص.</p>
 </div>
 
 <div class="card">
@@ -69,14 +69,14 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--mut)}
 
 <div class="card" id="media">
 <b>تجربة الوسائط: فيديو وصور</b>
-<p class="note" style="margin:4px 0 0">البندان صارا في التطبيق: قسم الفيديو ومتصفح الفيديوهات المحفوظة في vc96 (1.16.48) سُلّمت 4 ديسمبر 20:15، وعارض الصور في vc104 (1.16.56) ثم vc105 (1.16.57) سُلّمتا 5 ديسمبر 21:33 و22:20 بعد أن أوقفت الفلترة. لا شيء منهما مُختبر على جهازك، والحالة الصادقة لكل منهما «قيد التنفيذ» أدناه.</p>
+<p class="note" style="margin:4px 0 0">البندان صارا في التطبيق: قسم الفيديو ومتصفح الفيديوهات المحفوظة في vc96 (1.16.48) سُلّمت 4 ديسمبر 20:15، وعارض الصور في vc104 (1.16.56) ثم vc105 (1.16.57) سُلّمتا 5 ديسمبر 21:33 و22:20 بعد أن أوقفت الفلترة. لا شيء منهما مُختبر على جهازك، والحالة الصادقة لكل منهما «متسلّم ومستني تجربتك» أدناه.</p>
 </div>
 
 <div class="card">
 <div class="tools">
 <input id="s" type="search" placeholder="ابحث في البنود أو في كلامك">
 <select id="tr"></select>
-<select id="st"><option value="">كل الحالات</option><option value="d">تم وتم التحقق</option><option value="p">قيد التنفيذ</option><option value="n">مطلوب ولم يبدأ</option></select>
+<select id="st"><option value="">كل الحالات</option><option value="d">تم وتم التحقق</option><option value="t">متسلّم ومستني تجربتك</option><option value="p">قيد التنفيذ</option><option value="n">مطلوب ولم يبدأ</option></select>
 </div>
 <div class="note" id="cnt"></div>
 <div id="list"></div>
@@ -91,14 +91,14 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--mut)}
 <footer>الصفحة تعمل دون اتصال بعد فتحها مرة. تُحدَّث عند كل نسخة جديدة أو تغيير حالة.</footer>
 <script>
 const D=/*DATA*/;
-const ST={d:["تم وتم التحقق","var(--d)"],p:["قيد التنفيذ","var(--p)"],n:["مطلوب ولم يبدأ","var(--n)"]};
+const ST={d:["تم وتم التحقق","var(--d)"],t:["متسلّم ومستني تجربتك","#0ea5e9"],p:["قيد التنفيذ","var(--p)"],n:["مطلوب ولم يبدأ","var(--n)"]};
 const T=Object.fromEntries(D.tracks);
 const $=id=>document.getElementById(id);
 $("when").textContent=D.when;
 let fs="",ft="",fq="";
 const cnt=(f)=>D.items.filter(f).length;
 function stats(){
- $("stats").innerHTML=["d","p","n"].map(k=>`<button class="stat s-${k}" data-k="${k}"><b>${cnt(i=>i.st==k)}</b>${ST[k][0]}</button>`).join("")+`<button class="stat" style="background:#7c3aed" data-k=""><b>${D.items.length}</b>كل البنود</button>`;
+ $("stats").innerHTML=["d","t","p","n"].map(k=>`<button class="stat s-${k}" data-k="${k}"><b>${cnt(i=>i.st==k)}</b>${ST[k][0]}</button>`).join("")+`<button class="stat" style="background:#7c3aed" data-k=""><b>${D.items.length}</b>كل البنود</button>`;
  $("stats").onclick=e=>{const b=e.target.closest("button");if(!b)return;fs=b.dataset.k;$("st").value=fs;render()};
 }
 function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
@@ -116,8 +116,8 @@ function map(){
    body+=`<circle class="leaf" data-id="${it.id}" cx="${x}" cy="${by}" r="8" fill="${ST[it.st][1]}" stroke="#fff" stroke-width="1.5"><title>${esc(it.ti)}</title></circle>`;
   });
   if(its.length)s+=`<line x1="${bx-130}" y1="${by}" x2="${bx-150-(its.length-1)*17}" y2="${by}" stroke="${col}" stroke-width="2" opacity=".35"/>`;
-  const c={d:its.filter(i=>i.st=="d").length,p:its.filter(i=>i.st=="p").length,n:its.filter(i=>i.st=="n").length};
-  body+=`<g class="leaf" data-tr="${k}"><rect x="${bx-130}" y="${by-31}" width="260" height="60" rx="16" fill="#fff" stroke="${col}" stroke-width="4"/><text x="${bx}" y="${by-4}" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1b2e">${esc(name.split(":")[0])}</text><text x="${bx}" y="${by+21}" text-anchor="middle" font-size="19"><tspan fill="#16a34a">✓${c.d}</tspan>  <tspan fill="#d97706">◐${c.p}</tspan>  <tspan fill="#e11d48">○${c.n}</tspan></text></g>`;
+  const c={d:its.filter(i=>i.st=="d").length,t:its.filter(i=>i.st=="t").length,p:its.filter(i=>i.st=="p").length,n:its.filter(i=>i.st=="n").length};
+  body+=`<g class="leaf" data-tr="${k}"><rect x="${bx-130}" y="${by-31}" width="260" height="60" rx="16" fill="#fff" stroke="${col}" stroke-width="4"/><text x="${bx}" y="${by-4}" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1b2e">${esc(name.split(":")[0])}</text><text x="${bx}" y="${by+21}" text-anchor="middle" font-size="19"><tspan fill="#16a34a">✓${c.d}</tspan> <tspan fill="#0ea5e9">⬤${c.t}</tspan> <tspan fill="#d97706">◐${c.p}</tspan> <tspan fill="#e11d48">○${c.n}</tspan></text></g>`;
  });
  s+=body+`<g><circle cx="${cx}" cy="${cy}" r="58" fill="url(#g)"/><text x="${cx}" y="${cy}" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">كريستال</text><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="18" fill="#fff">${D.items.length} طلبا</text></g></svg>`;
  $("map").innerHTML=s;

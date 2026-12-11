@@ -3,6 +3,7 @@ import json, sys, datetime
 from data import TRACKS, ITEMS, BUILDS, ROADMAP
 REV = sys.argv[1] if len(sys.argv) > 1 else "1"
 WHEN = sys.argv[2] if len(sys.argv) > 2 else ""
+TODAY = sys.argv[3] if len(sys.argv) > 3 else ""
 rows = json.load(open('/tmp/msgs2.json'))['rows'] + json.load(open('/tmp/msgs3.json'))['rows'] + json.load(open('/tmp/msgs4.json'))['rows'] + json.load(open('/tmp/msgs6.json'))['rows'] + json.load(open('/tmp/msgs7.json'))['rows'] + json.load(open('/tmp/msgs8.json'))['rows']
 def find(sub):
     for mid, t, b in rows:
@@ -30,7 +31,7 @@ for (iid, tr, title, st, qs, ql, build, op) in ITEMS:
     out.append({"id": iid, "tr": tr, "ti": title, "st": st, "q": quotes, "b": build, "o": op})
 data = {"tracks": TRACKS, "items": out, "builds": BUILDS, "road": ROADMAP, "rev": REV, "when": WHEN}
 js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-html = open('/tmp/reg/tpl.html', encoding='utf-8').read().replace("/*DATA*/", js).replace("__REV__", REV)
+html = open('/tmp/reg/tpl.html', encoding='utf-8').read().replace("/*DATA*/", js).replace("__REV__", REV).replace("__TODAY__", TODAY)
 open('/tmp/reg/out/index.html', 'w', encoding='utf-8').write(html)
 open('/tmp/reg/out/sw.js', 'w').write("""const C='crystal-reg-%s';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest'])).then(()=>self.skipWaiting()))});

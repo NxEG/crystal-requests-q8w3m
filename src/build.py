@@ -4,7 +4,7 @@ from data import TRACKS, ITEMS, BUILDS, ROADMAP
 REV = sys.argv[1] if len(sys.argv) > 1 else "1"
 WHEN = sys.argv[2] if len(sys.argv) > 2 else ""
 TODAY = sys.argv[3] if len(sys.argv) > 3 else ""
-rows = json.load(open('/tmp/msgs2.json'))['rows'] + json.load(open('/tmp/msgs3.json'))['rows'] + json.load(open('/tmp/msgs4.json'))['rows'] + json.load(open('/tmp/msgs6.json'))['rows'] + json.load(open('/tmp/msgs7.json'))['rows'] + json.load(open('/tmp/msgs8.json'))['rows']
+rows = json.load(open('/tmp/msgs2.json'))['rows'] + json.load(open('/tmp/msgs3.json'))['rows'] + json.load(open('/tmp/msgs4.json'))['rows'] + json.load(open('/tmp/msgs6.json'))['rows'] + json.load(open('/tmp/msgs7.json'))['rows'] + json.load(open('/tmp/msgs8.json'))['rows'] + json.load(open('/tmp/msgs9.json'))['rows']
 def find(sub):
     for mid, t, b in rows:
         if sub in b:
